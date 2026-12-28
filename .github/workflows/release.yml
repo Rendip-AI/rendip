@@ -1,0 +1,73 @@
+# Builds the program on every platform from the package on PyPI, tries it, then publishes to npm.
+# No npm token: npm trusted publishing (OIDC).
+name: release
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: rendip-walpole version on PyPI
+        required: true
+      publish:
+        description: Publish to npm
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ inputs.version || '0.1.1' }}
+
+jobs:
+  program:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-22.04, ubuntu-22.04-arm, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python -m pip install -q "rendip-walpole==$VERSION" "pyinstaller==6.*"
+      - run: python build/build.py "$VERSION" dist
+      - run: node build/launchers.js "$VERSION" dist
+      - run: node --test test/launcher.test.js
+      - run: node test/installed.js dist
+      - run: tar -czf program.tgz -C dist $(cd dist && ls -d cli-*)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: program-${{ matrix.os }}
+          path: program.tgz
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: program
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          path: programs
+      - run: |
+          mkdir dist
+          for file in programs/*/program.tgz; do tar -xzf "$file" -C dist; done
+          node build/launchers.js "$VERSION" dist
+          # The programs go first: a launcher must never point to a version that is not there.
+          for folder in dist/cli-* dist/cli dist/rendip dist/rendip-walpole; do npm publish "./$folder" --provenance; done
