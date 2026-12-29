@@ -1,6 +1,19 @@
-# Rendip
+<p align="center">
+  <a href="https://rendip.app"><img src="https://docs.rendip.app/logo-large.png" width="112" alt="Rendip"></a>
+</p>
 
-The command line tool of [Rendip](https://rendip.app). It maps your repository on your own machine, keeps your team's ideas and decisions, and checks what your AI agent wrote against your own rules.
+<h1 align="center">Rendip</h1>
+
+<p align="center">Your code shows what is there. Rendip keeps why.</p>
+
+<p align="center">
+  <a href="https://rendip.app">Website</a> ·
+  <a href="https://docs.rendip.app/quickstart">Quickstart</a> ·
+  <a href="https://docs.rendip.app/claude-code">Use with Claude Code</a> ·
+  <a href="https://rendip.app/pricing">Pricing</a>
+</p>
+
+This is the command line tool of [Rendip](https://rendip.app). It maps your repository on your own machine, and it keeps your team's decisions where you and your coding agent can find them again.
 
 ## Install
 
@@ -15,6 +28,16 @@ npx rendip map
 ```
 
 The program comes with the package, so you do not need Python. It runs on macOS, Linux (glibc) and Windows. On other systems use Python: `pipx install rendip-walpole`.
+
+## What you get with a Rendip account
+
+[![Rendip](https://rendip.app/brand/share.jpg)](https://rendip.app)
+
+Open today: a web workspace for projects, decisions and documents, this command line tool, and an MCP server that Claude Code, Cursor and other clients can connect to.
+
+In development: the line that takes an issue to a reviewed pull request. We run it on our own repositories; it is not open on the plans yet.
+
+Plans start at $20 a month for up to 3 people, with a 3-day trial. [See how it works](https://rendip.app) or [compare plans](https://rendip.app/pricing).
 
 ## Try it without an account
 
