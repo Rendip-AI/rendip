@@ -1,12 +1,35 @@
-# Rendip for npm
+# Rendip
 
-Packaging of the [Rendip](https://rendip.app) command line tool for npm. The program is built from [rendip-walpole](https://pypi.org/project/rendip-walpole/) on PyPI, so people can use it without Python.
+[Rendip](https://rendip.app) keeps the ideas and decisions behind your project, so you and your coding agent can find them again. This repository is the public home of its command line tool and its MCP server.
 
-**Not on npm yet.** Until it is, install with `pipx install rendip-walpole`.
+## Command line tool
+
+```bash
+pipx install rendip-walpole
+```
+
+`rendip map` reads a repository on your own machine and lists the services, data stores and endpoints it recognizes. It needs no account and does not upload your code. With a Rendip account, `rendip capture` saves a decision and `rendip recall` finds it again.
+
+[Command reference](https://docs.rendip.app/cli) · [rendip-walpole on PyPI](https://pypi.org/project/rendip-walpole/)
+
+## MCP server
+
+Claude Code, Codex, Cursor, VS Code and Gemini CLI can search the same history and save to it. The server is hosted, so there is nothing to run yourself. You need a [Rendip account](https://rendip.app/pricing) and an API key, which `rendip login` creates.
+
+```bash
+claude mcp add --transport http --scope user rendip https://api.rendip.app/mcp \
+  --header "Authorization: Bearer $RENDIP_API_KEY"
+```
+
+[Setup for each client](https://docs.rendip.app/mcp-clients) · [All tools](https://docs.rendip.app/api-reference)
+
+## What is in this repository
+
+The code here packages the command line tool for npm, so people can use it without Python. **It is not on npm yet.** Until it is, install with `pipx`.
 
 - `build/build.py` builds the program for the platform it runs on.
 - `build/launchers.js` writes the small packages that start it.
 - `test/` checks the launcher and a real installation.
-- `.github/workflows/release.yml` does this on macOS, Linux and Windows.
+- `server.json` describes the MCP server for the [MCP Registry](https://registry.modelcontextprotocol.io).
 
-Documentation: [docs.rendip.app/cli](https://docs.rendip.app/cli)
+Questions and problems: [open an issue](https://github.com/Rendip-AI/rendip/issues) or write to hello@rendip.app.

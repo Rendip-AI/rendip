@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Rendip-AI/rendip",
+  "title": "Rendip",
+  "description": "Search the ideas and decisions you saved in Rendip, and save new ones from your coding agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.rendip.app/mcp-clients",
+  "repository": {
+    "url": "https://github.com/Rendip-AI/rendip",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.rendip.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Rendip API key, for example: Bearer rdp_live_... Run `rendip login` to get one.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
