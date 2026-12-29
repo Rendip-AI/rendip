@@ -1,4 +1,8 @@
-# Rendip
+<p align="center">
+  <a href="https://rendip.app"><img src="https://docs.rendip.app/logo-large.png" width="112" alt="Rendip"></a>
+</p>
+
+<h1 align="center">Rendip</h1>
 
 [Rendip](https://rendip.app) keeps the ideas and decisions behind your project, so you and your coding agent can find them again. This repository is the public home of its command line tool and its MCP server.
 
